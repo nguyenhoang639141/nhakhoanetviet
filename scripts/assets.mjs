@@ -96,3 +96,49 @@ if (missing.length) {
 } else {
   console.log('Đầy đủ tất cả file trong public/assets.');
 }
+
+// GitHub trên web không cho tạo thư mục [[...slug]], nên file trang được tạo tại đây trước khi build
+const pageDir = path.join(root, 'app', '[[...slug]]');
+fs.mkdirSync(pageDir, { recursive: true });
+fs.writeFileSync(
+  path.join(pageDir, 'page.jsx'),
+  `import { notFound } from 'next/navigation';
+import SiteShell from '../../components/SiteShell';
+import PageContent from '../../components/PageContent';
+import { allPages, getPage, getMain, getShared } from '../../lib/content';
+import { slugToRoute } from '../../lib/slug';
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return allPages.map((p) => ({ slug: p.route.split('/').filter(Boolean) }));
+}
+
+export async function generateMetadata({ params }) {
+  const page = getPage(slugToRoute((await params).slug));
+  if (!page) return {};
+  return {
+    title: page.title,
+    ...(page.canonical && { alternates: { canonical: page.canonical } }),
+  };
+}
+
+export default async function Page({ params }) {
+  const page = getPage(slugToRoute((await params).slug));
+  if (!page) notFound();
+
+  return (
+    <SiteShell active={page.active} carousels={page.carousels}>
+      <PageContent
+        layout={page.layout}
+        main={getMain(page)}
+        left={page.left && getShared(page.left)}
+        right={page.right && getShared(page.right)}
+        bottom={page.bottom && getShared(page.bottom)}
+      />
+    </SiteShell>
+  );
+}
+`,
+);
+console.log('Đã tạo app/[[...slug]]/page.jsx');
