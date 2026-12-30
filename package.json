@@ -2,17 +2,16 @@
   "name": "nhakhoanetviet",
   "version": "1.0.0",
   "private": true,
+  "engines": {
+    "node": ">=20.9.0"
+  },
   "scripts": {
-    "predev": "node scripts/assets.mjs",
     "dev": "next dev",
-    "prebuild": "node scripts/assets.mjs",
+    "prebuild": "node scripts/unpack.mjs",
     "build": "next build",
     "start": "next start",
-    "assets": "node scripts/assets.mjs copy",
-    "pack": "node scripts/assets.mjs pack"
-  },
-  "engines": {
-    "node": ">=20.9"
+    "assets": "node scripts/assets.mjs",
+    "pack": "node scripts/assets.mjs --zip"
   },
   "dependencies": {
     "fflate": "^0.8.4",

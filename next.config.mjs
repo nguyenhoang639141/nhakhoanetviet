@@ -1,13 +1,19 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // Đường dẫn kiểu cũ (.../index.html) được chuyển về đường dẫn gọn
   async redirects() {
+    const to = (source, destination) => ({ source, destination, permanent: true });
+    const dup = "125-rang-su-hybrid-c-ll-zolid-germany";
+    const kept = "/125-rang-su-hybrid-ceramill-zolid-germany";
     return [
-      // Đã bỏ trang tác giả và thẻ: chuyển link cũ về trang chủ
-      { source: '/author/:path*', destination: '/', permanent: true },
-      { source: '/tag/:path*', destination: '/', permanent: true },
-      { source: '/index.html', destination: '/', permanent: true },
-      { source: '/:path*/index.html', destination: '/:path*', permanent: true },
+      to("/index.html", "/"),
+      to(`/${dup}`, kept),
+      to(`/${dup}.html`, kept),
+      to("/pages/p1/:slug(author-.*|tag-.*)", "/"),
+      to("/author/:path*", "/"),
+      to("/tag/:path*", "/"),
+      to("/pages/p1/:slug.html", "/:slug"),
+      // đường dẫn cũ của WordPress: /171-ham-rang-duc-nhu-lai.html
+      to("/:slug.html", "/:slug"),
     ];
   },
 };

@@ -1,31 +1,35 @@
 # Nha khoa Nét Việt (Next.js)
 
-Thư mục `_assets` trên máy bạn chứa ảnh, CSS và JavaScript. Thiếu nó, website không có giao diện.
-Chọn **một trong hai cách** dưới đây.
+Gói này có sẵn mã nguồn, nội dung, CSS và font. **Chưa có ảnh**: ảnh nằm trong thư mục `_assets\img`
+(hoặc `assets\img`) trên máy bạn. Cần Node.js 20.9 trở lên.
 
-## Cách A: GitHub Desktop (khuyên dùng)
+## Bước 1: đưa ảnh vào, chọn một trong hai cách
+
+### Cách A: GitHub Desktop (khuyên dùng)
 
     npm install
     npm run assets -- "C:\duong\dan\_assets"
 
-Sau đó Commit và Push bằng GitHub Desktop (không giới hạn số file).
+Ảnh được chép vào `public/assets/img`. Sau đó Commit và Push bằng GitHub Desktop.
 
-## Cách B: Upload trên web GitHub
+### Cách B: Upload trên web GitHub
 
     npm install
     npm run pack -- "C:\duong\dan\_assets"
 
-Lệnh tạo thư mục `assets-zip` gồm vài file zip, mỗi file khoảng 20 MB trở xuống.
+Lệnh tạo thư mục `assets-zip` gồm các file zip, mỗi file khoảng 20 MB trở xuống.
 
-1. Trên GitHub: Add file → Upload files, kéo toàn bộ mã nguồn vào (trừ `node_modules`, `.next`, `public/assets`).
-2. Tải `assets-zip` lên. Nếu tổng dung lượng lớn, mỗi lần chỉ kéo vài file zip rồi Commit.
-   File phải nằm đúng trong thư mục `assets-zip`.
+1. Add file → Upload files, kéo toàn bộ mã nguồn vào (trừ `node_modules`, `.next`, `public/assets/img`).
+2. Tải thư mục `assets-zip` lên. Nếu nặng, mỗi lần kéo vài file rồi Commit.
 
 Vercel tự giải nén khi build.
 
-## Vercel
+## Bước 2: Vercel
 
-Add New → Project → chọn repo → Deploy, giữ cấu hình mặc định (Framework: Next.js).
+Add New → Project → chọn repo → Deploy, giữ mặc định (Framework: Next.js).
+`package.json` phải nằm ở thư mục gốc của repo.
+
+Nếu thiếu ảnh, build vẫn chạy, log ghi số ảnh có được và tạo danh sách `anh-con-thieu.txt`.
 
 ## Chạy thử trên máy
 
